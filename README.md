@@ -12,7 +12,13 @@
 
 Le catalogue lance la connexion. Quand Alice ouvre ensuite le portail de livraison, Keycloak peut retrouver sa session. Chaque application reçoit son propre code.
 
-[Explorer les neuf schémas commentés](docs/fr.md) · Dans chaque leçon du site, utilisez **Pause** ou sélectionnez un numéro pour examiner un échange. **Lire** reprend la séquence. Si votre appareil demande moins de mouvements, les schémas démarrent à l’arrêt.
+[Explorer les neuf leçons et leurs séquences détaillées](docs/fr.md) · Dans chaque leçon du site, utilisez **Pause** ou sélectionnez un numéro pour examiner un échange. **Lire** reprend la séquence. Si votre appareil demande moins de mouvements, les schémas démarrent à l’arrêt.
+
+### Protocoles et installation mobile
+
+Ouvrez **Protocoles** pour comparer OAuth 2.0, OpenID Connect et SAML 2.0, puis explorer PKCE, JWT et LDAP. Chaque leçon propose aussi une séquence détaillée. Touchez un numéro pour voir les acteurs, les paramètres et le résultat attendu. [Lire le guide des protocoles](docs/fr.md#protocoles-et-formats).
+
+Sur le site HTTPS, utilisez **Partager** puis **Sur l’écran d’accueil** dans Safari sur iPhone, ou **Ajouter à l’écran d’accueil** puis **Installer** dans Chrome sur Android. Lancez une première fois en ligne. Les leçons et simulations sont prévues pour fonctionner hors ligne. La console Keycloak et les liens externes nécessitent leur propre connexion. Le fichier HTML local ne permet pas l’installation web.
 
 ### Démarrer en local
 
@@ -99,7 +105,13 @@ Pour poursuivre, consultez le [guide d’administration Keycloak](https://www.ke
 
 The catalogue starts sign-in. When Alice visits the delivery portal, Keycloak can reuse her session. Each application receives its own code.
 
-[Explore all nine illustrated walkthroughs](docs/en.md). Use **Pause** or pick a step number in any lesson to inspect an exchange. **Play** resumes the sequence. Reduced motion preferences disable autoplay.
+[Explore the illustrated lessons and detailed sequences](docs/en.md). Use **Pause** or pick a step number in any lesson to inspect an exchange. **Play** resumes the sequence. Reduced motion preferences disable autoplay.
+
+### Protocols and mobile installation
+
+Open **Protocols** to compare OAuth 2.0, OpenID Connect and SAML 2.0, then explore PKCE, JWT and LDAP. Select a step in each lesson’s detailed sequence to inspect the actors and parameters. [Read the protocol guide](docs/en.md#protocols-and-formats).
+
+On HTTPS, use **Share** and **Add to Home Screen** in Safari on iPhone, or **Add to Home screen** and **Install** in Chrome on Android. Launch online once. The cache covers lessons and simulations. External links and the Keycloak console require connectivity. The standalone HTML file cannot be installed as a web app.
 
 ### Getting started
 
@@ -127,6 +139,8 @@ Le dossier [dist](dist) se publie tel quel, sans compilation. Vercel utilise [ve
 | --- | --- |
 | [dist/index.html](dist/index.html) | Interface et styles / Layout and styles |
 | [dist/course.js](dist/course.js) | Leçons, exercices et quiz / Lessons, exercises and quizzes |
+| [dist/details.js](dist/details.js) | Protocoles et séquences / Protocols and sequences |
+| [dist/sw.js](dist/sw.js) | Cache généré par le script d’export / Generated offline cache |
 | [dist/diagrams.js](dist/diagrams.js) | Scénarios et illustrations SVG / Animated SVG walkthroughs |
 | [scripts/export.mjs](scripts/export.mjs) | Régénérer les guides, les SVG et le fichier autonome avec `node scripts/export.mjs` / Rebuild guides, diagrams and offline HTML |
 | [dist/app.js](dist/app.js) | Navigation, progression et simulateur / Navigation, progress and simulator |
