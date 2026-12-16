@@ -67,6 +67,18 @@ Le parcours couvre les fondamentaux et la configuration dans la console. L’adr
 | Alice ou le client est introuvable | Sélectionnez le realm `boutique` dans la console. |
 | La progression disparaît | Utilisez la même adresse et le même profil de navigateur, avec stockage local autorisé. |
 
+### Pour aller plus loin
+
+Ces travaux pratiques restent à développer. Chaque étape propose un résultat observable pour valider la compétence.
+
+| Prochaine étape | Critère de réussite |
+| --- | --- |
+| Brancher une application OIDC | Alice revient sur le catalogue après connexion et le client échange le code avec PKCE. |
+| Protéger une API de commandes | Sans jeton, la requête reçoit 401. Avec un jeton valide sans le rôle requis, elle reçoit 403. Avec le rôle, elle reçoit 200. |
+| Tester le SSO et la déconnexion | Alice ouvre une deuxième application sans ressaisir son mot de passe, puis vérifie la fin de session dans les deux applications. |
+| Ajouter un second facteur | Alice enregistre une application OTP et confirme une nouvelle connexion avec un code temporaire. |
+| Préparer la production | Sur un environnement de test, vérifier HTTPS, la rotation des secrets et la restauration des données après redémarrage. |
+
 Pour poursuivre, consultez le [guide d’administration Keycloak](https://www.keycloak.org/docs/latest/server_admin/).
 
 ## English
@@ -86,6 +98,10 @@ In **Simulator**, select `catalogue-web`, turn client authentication off and cho
 Run the Docker command above and open the [local admin console](http://localhost:8080/admin/) with the disposable credentials `admin` / `admin`. Use these only for local development. Keep the container running throughout the course. Create the `boutique` realm, check its [OIDC issuer](http://localhost:8080/realms/boutique/.well-known/openid-configuration) and sign in as Alice in a private window. **Ctrl+C** stops the container and discards the lab data.
 
 The course teaches console configuration. The sample callback on port 3000 is illustrative. A working storefront and a protected business API are outside the current lab, so a full PKCE exchange and API authorization tests require separate applications.
+
+### Suggested next labs
+
+These extensions are still to be built. Complete a browser login with PKCE, verify 401, 403 and 200 responses from a protected API, test SSO and logout across two clients, enrol an OTP factor, then rehearse HTTPS configuration, secret rotation and data recovery in a test environment.
 
 ## Hébergement et sources / Hosting and source
 
