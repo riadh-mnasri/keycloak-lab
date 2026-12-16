@@ -1,20 +1,103 @@
 # Keycloak Lab
 
-Formation interactive en français et en anglais pour les développeurs qui découvrent Keycloak. Une boutique sert de fil conducteur pour comprendre le SSO, créer un realm et des comptes, distinguer Client ID et Client Secret, puis configurer les rôles et les flux OpenID Connect.
+[Français](#français) · [English](#english) · [Site autonome / Offline site](Keycloak-Lab.html)
 
-## Commencer
+## Français
 
-Ouvrez [Keycloak-Lab.html](Keycloak-Lab.html) depuis votre disque dans un navigateur. Ce fichier autonome contient les neuf leçons, leurs quiz corrigés, un simulateur de client et le glossaire. Sélectionnez FR ou EN à tout moment. La progression est conservée lorsque le navigateur autorise le stockage local.
+**Comment Alice peut-elle accéder à deux applications avec une seule connexion, tandis qu’un service traite les commandes sans son mot de passe ?** Keycloak Lab suit une boutique en ligne pour expliquer ces deux situations aux développeurs qui découvrent la gestion des identités.
 
-Le simulateur fonctionne hors ligne. Pour pratiquer dans la vraie console, installez Docker et suivez la première leçon. Le conteneur de développement est jetable et ses données disparaissent à son arrêt. Gardez-le actif pendant le parcours. Utilisez uniquement des comptes de test.
+### Démarrer en local
 
-## Hébergement
+1. Téléchargez [Keycloak-Lab.html](Keycloak-Lab.html) avec le bouton de téléchargement de GitHub, puis ouvrez le fichier dans votre navigateur. Vous pouvez aussi l’ouvrir depuis un clone du dépôt.
+2. Choisissez **FR** ou **EN**. Vous pouvez changer de langue en cours de leçon.
+3. Dans **Parcours**, répondez au quiz. Une bonne réponse valide la leçon. Une erreur affiche une explication et vous permet de réessayer.
+4. Ouvrez **Simulateur** pour configurer les deux applications fictives, puis **Glossaire** pour retrouver une notion et la leçon correspondante.
 
-Servez le dossier dist comme racine statique. Aucun build ni serveur applicatif requis. Le fichier vercel.json sélectionne ce dossier pour Vercel. Les sources sont dist/index.html, dist/course.js et dist/app.js. Le prompt de conception est dans [plan.md](plan.md).
+Les leçons, les quiz et le simulateur fonctionnent hors ligne. Le navigateur conserve la langue, la leçon et les validations si le stockage local est autorisé. La progression reste propre au navigateur et à l’adresse utilisée. Elle ne se synchronise pas entre le fichier local et le site hébergé.
+
+### Les neuf leçons
+
+| Leçon | Ce que vous apprenez à faire |
+| --- | --- |
+| 1. Keycloak et SSO | Expliquer qui vérifie le mot de passe et lancer la console avec Docker. |
+| 2. Realm | Isoler la boutique dans `boutique` et reconnaître son émetteur OIDC. |
+| 3. Utilisateurs | Créer Alice et vérifier sa connexion au portail de compte. |
+| 4. Client et Client ID | Enregistrer `catalogue-web` et distinguer l’application de son utilisateur. |
+| 5. Client Secret | Choisir entre client public et confidentiel et repérer le secret côté serveur. |
+| 6. Redirections et PKCE | Distinguer une URI de retour d’une origine web et configurer S256. |
+| 7. Jetons | Comparer les usages des jetons d’identité, d’accès et de renouvellement. |
+| 8. Rôles et groupes | Attribuer un rôle au groupe `support` et vérifier les droits hérités par Alice. |
+| 9. Comptes de service | Attribuer puis retirer un droit à `livraison-service` indépendamment d’Alice. |
+
+### Exercice guidé dans le simulateur
+
+Essayez d’abord de configurer le catalogue comme un service. Cliquez sur **Vérifier**, lisez l’explication, puis corrigez votre choix.
+
+| Application | Client authentication | Flux | Pourquoi |
+| --- | --- | --- | --- |
+| `catalogue-web` | Off | Authorization Code + PKCE | Le code exécuté dans le navigateur ne peut pas protéger un secret permanent. |
+| `livraison-service` | On | Client Credentials | Le serveur s’authentifie en son propre nom, sans session d’Alice. |
+
+Le simulateur vérifie ces choix localement. Il ne contacte aucun serveur et ne demande aucun secret.
+
+### Atelier avec un vrai serveur Keycloak
+
+Installez Docker et libérez le port 8080. Exécutez la commande de la première leçon, issue du [guide Docker de Keycloak](https://www.keycloak.org/getting-started/getting-started-docker).
+
+```sh
+docker run --rm -p 127.0.0.1:8080:8080 \
+  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin \
+  -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
+  quay.io/keycloak/keycloak:26.8.3 start-dev
+```
+
+Ouvrez la [console locale](http://localhost:8080/admin/) avec les identifiants de démonstration `admin` / `admin`. Réservez-les à cet atelier local. Gardez le terminal ouvert pendant les neuf leçons.
+
+- Après la leçon 2, ouvrez le [document de découverte OIDC](http://localhost:8080/realms/boutique/.well-known/openid-configuration). Vérifiez que `issuer` se termine par `/realms/boutique`.
+- Après la leçon 3, connectez Alice à [son compte](http://localhost:8080/realms/boutique/account/) dans une fenêtre privée pour conserver votre session administrateur séparée.
+- À la fin de l’atelier, utilisez **Ctrl+C**. L’option `--rm` supprime le conteneur et les données de cet exercice à son arrêt.
+
+### Périmètre et dépannage
+
+Le parcours couvre les fondamentaux et la configuration dans la console. L’adresse `http://localhost:3000/callback` illustre une future application. Le dépôt ne contient ni boutique exécutable ni API métier. Pour tester une connexion complète, l’échange de code PKCE et les réponses HTTP 401/403, il faut ajouter ces composants.
+
+| Symptôme | Vérification |
+| --- | --- |
+| La console ne répond pas | Vérifiez le démarrage du conteneur et la disponibilité du port 8080. |
+| Alice ou le client est introuvable | Sélectionnez le realm `boutique` dans la console. |
+| La progression disparaît | Utilisez la même adresse et le même profil de navigateur, avec stockage local autorisé. |
+
+Pour poursuivre, consultez le [guide d’administration Keycloak](https://www.keycloak.org/docs/latest/server_admin/).
 
 ## English
 
-Open Keycloak-Lab.html locally and select EN. Follow nine lessons from single sign-on to service accounts. The quizzes and simulator run offline. Docker is needed only for hands-on console exercises. Keep the disposable container running throughout the course. Serve dist directly for web hosting.
+**How can Alice sign in once across two applications while a delivery job runs without her password?** This introductory course uses an online shop to teach identity and access management to developers.
+
+### Getting started
+
+Download [Keycloak-Lab.html](Keycloak-Lab.html), open it in your browser and select **EN**. Follow **Course**, answer each quiz and retry after reading the feedback. **Glossary** links concepts back to lessons. Switching languages keeps your place. Progress is stored locally when allowed and does not sync across browsers or origins.
+
+The nine lessons cover SSO, realms, users, client registration, client secrets, redirects and PKCE, tokens, group-based roles and service accounts. All lessons and quizzes work offline.
+
+In **Simulator**, select `catalogue-web`, turn client authentication off and choose Authorization Code with PKCE. For `livraison-service`, turn client authentication on and select Client Credentials. Use **Check** to see why each choice works. No secrets or network requests are needed.
+
+### Hands-on lab
+
+Run the Docker command above and open the [local admin console](http://localhost:8080/admin/) with the disposable credentials `admin` / `admin`. Use these only for local development. Keep the container running throughout the course. Create the `boutique` realm, check its [OIDC issuer](http://localhost:8080/realms/boutique/.well-known/openid-configuration) and sign in as Alice in a private window. **Ctrl+C** stops the container and discards the lab data.
+
+The course teaches console configuration. The sample callback on port 3000 is illustrative. A working storefront and a protected business API are outside the current lab, so a full PKCE exchange and API authorization tests require separate applications.
+
+## Hébergement et sources / Hosting and source
+
+Le dossier [dist](dist) se publie tel quel, sans compilation. Vercel utilise [vercel.json](vercel.json) pour sélectionner ce dossier. Serve [dist](dist) as the static web root. No build step or application server is required.
+
+| Fichier / File | Contenu / Contents |
+| --- | --- |
+| [dist/index.html](dist/index.html) | Interface et styles / Layout and styles |
+| [dist/course.js](dist/course.js) | Leçons, exercices et quiz / Lessons, exercises and quizzes |
+| [dist/app.js](dist/app.js) | Navigation, progression et simulateur / Navigation, progress and simulator |
+| [Keycloak-Lab.html](Keycloak-Lab.html) | Copie autonome avec scripts intégrés / Standalone copy with embedded scripts |
+| [plan.md](plan.md) | Prompt de conception / Design prompt |
 
 ---
 
