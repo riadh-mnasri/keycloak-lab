@@ -6,6 +6,14 @@
 
 **Comment Alice peut-elle accéder à deux applications avec une seule connexion, tandis qu’un service traite les commandes sans son mot de passe ?** Keycloak Lab suit une boutique en ligne pour expliquer ces deux situations aux développeurs qui découvrent la gestion des identités.
 
+### Suivre une connexion en images
+
+![Le catalogue redirige Alice vers Keycloak](docs/figures/fr-1.svg)
+
+Le catalogue lance la connexion. Quand Alice ouvre ensuite le portail de livraison, Keycloak peut retrouver sa session. Chaque application reçoit son propre code.
+
+[Explorer les neuf schémas commentés](docs/fr.md) · Dans chaque leçon du site, utilisez **Pause** ou sélectionnez un numéro pour examiner un échange. **Lire** reprend la séquence. Si votre appareil demande moins de mouvements, les schémas démarrent à l’arrêt.
+
 ### Démarrer en local
 
 1. Téléchargez [Keycloak-Lab.html](Keycloak-Lab.html) avec le bouton de téléchargement de GitHub, puis ouvrez le fichier dans votre navigateur. Vous pouvez aussi l’ouvrir depuis un clone du dépôt.
@@ -85,6 +93,14 @@ Pour poursuivre, consultez le [guide d’administration Keycloak](https://www.ke
 
 **How can Alice sign in once across two applications while a delivery job runs without her password?** This introductory course uses an online shop to teach identity and access management to developers.
 
+### Follow a sign-in
+
+![The catalogue redirects Alice to Keycloak](docs/figures/en-1.svg)
+
+The catalogue starts sign-in. When Alice visits the delivery portal, Keycloak can reuse her session. Each application receives its own code.
+
+[Explore all nine illustrated walkthroughs](docs/en.md). Use **Pause** or pick a step number in any lesson to inspect an exchange. **Play** resumes the sequence. Reduced motion preferences disable autoplay.
+
 ### Getting started
 
 Download [Keycloak-Lab.html](Keycloak-Lab.html), open it in your browser and select **EN**. Follow **Course**, answer each quiz and retry after reading the feedback. **Glossary** links concepts back to lessons. Switching languages keeps your place. Progress is stored locally when allowed and does not sync across browsers or origins.
@@ -111,6 +127,8 @@ Le dossier [dist](dist) se publie tel quel, sans compilation. Vercel utilise [ve
 | --- | --- |
 | [dist/index.html](dist/index.html) | Interface et styles / Layout and styles |
 | [dist/course.js](dist/course.js) | Leçons, exercices et quiz / Lessons, exercises and quizzes |
+| [dist/diagrams.js](dist/diagrams.js) | Scénarios et illustrations SVG / Animated SVG walkthroughs |
+| [scripts/export.mjs](scripts/export.mjs) | Régénérer les guides, les SVG et le fichier autonome avec `node scripts/export.mjs` / Rebuild guides, diagrams and offline HTML |
 | [dist/app.js](dist/app.js) | Navigation, progression et simulateur / Navigation, progress and simulator |
 | [Keycloak-Lab.html](Keycloak-Lab.html) | Copie autonome avec scripts intégrés / Standalone copy with embedded scripts |
 | [plan.md](plan.md) | Prompt de conception / Design prompt |

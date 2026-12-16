@@ -1,7 +1,7 @@
 const $=q=>document.querySelector(q), saved=(()=>{try{return JSON.parse(localStorage.kclab||'{}')}catch{return {}}})()
 let {lang=0,n=0,done=[]}=saved,page=0,answer=-1,kind=0,auth=0,flow=0,checked=false
 const t=s=>s.split('|')[lang]||s.split('|')[0], btn=(label,action,on=false)=>`<button class="${on?'active':''}" onclick="${action}">${label}</button>`
-function go(i){n=i;page=0;answer=-1;render();scrollTo(0,0)}
+function go(i){lessonSeen=-1;n=i;page=0;answer=-1;render();scrollTo(0,0)}
 function check(i){answer=i;if(i===course[n][9]&&!done.includes(n))done.push(n);render();$('#feedback').scrollIntoView({block:'nearest'})}
 function render(){
  try{localStorage.kclab=JSON.stringify({lang,n,done})}catch{}
@@ -14,7 +14,7 @@ function render(){
  let [title,sub,intro,example,lab,result,q,a,b,right,why]=course[n].map(x=>typeof x==='string'?t(x):x)
  $('main').innerHTML=(page===2?`<h1>${t('Glossaire|Glossary')}</h1>`+course.map(([s,,p],i)=>`<details><summary>${t(s)}</summary><p>${t(p)}</p>${btn(t('Voir la leçon|View lesson'),'go('+i+')')}</details>`).join(''):page===1?sim():`
  <div class="hero"><section><small>${t('Leçon|Lesson')} ${n+1} / 9</small><h1>${title}</h1><p>${sub}</p></section>${$('#art').innerHTML}</div>
- <article><h2>${n?t('Le principe|How it works'):t('À quoi sert Keycloak ?|What is Keycloak for?')}</h2><p>${intro}</p>
+ <article><h2>${n?t('Le principe|How it works'):t('À quoi sert Keycloak ?|What is Keycloak for?')}</h2><p>${intro}</p>${illustration()}
  <div class="box"><strong>${t('Exemple · La boutique d’Alice|Example · Alice’s shop')}</strong><p>${example}</p></div>
  <h2>${t('À toi de jouer|Try it yourself')}</h2><p>${lab}</p>
  ${n?'':'<pre>docker run --rm -p 127.0.0.1:8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:26.8.3 start-dev</pre>'}
@@ -23,6 +23,7 @@ function render(){
  <div id="feedback" aria-live="polite">${answer<0?'':`<p><b>${answer===right?t('Bonne réponse !|Correct!'):t('Essaie encore.|Try again.')}</b> ${why}</p>`}
  ${done.length===9?'<p>✓ '+t('Parcours terminé !|Course complete!')+'</p>':''}
  ${done.includes(n)?'<button class="primary" onclick="go('+ (done.length===9?(n+1)%9:n===8?course.findIndex((_,i)=>!done.includes(i)):n+1)+')">'+t(n===8?'Revoir le parcours|Review course':'Leçon suivante|Next lesson')+'</button>':''}</div></article>`)+`<footer>${t('Documentation officielle|Official documentation')} · <a href="https://www.keycloak.org/getting-started/getting-started-docker">Docker</a> · <a href="https://www.keycloak.org/docs/latest/server_admin/">${t('Administration|Server administration')}</a><div>@copyright Riadh MNASRI</div></footer>`
+ updateMap()
 }
 function sim(){
  const field=(title,key,value,options)=>'<h2>'+t(title)+'</h2>'+options.map((s,i)=>btn(t(s),key+'='+i+';checked=false;render()',i===value)).join('')
