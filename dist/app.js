@@ -22,7 +22,7 @@ function render(){
  <hr style="border:1px solid #eef2f8"><h2>Quiz</h2><p>${q}</p>${[a,b].map((s,i)=>btn(s,'check('+i+')',answer===i)).join('')}
  <div id="feedback" aria-live="polite">${answer<0?'':`<p><b>${answer===right?t('Bonne réponse !|Correct!'):t('Essaie encore.|Try again.')}</b> ${why}</p>`}
  ${done.length===9?'<p>✓ '+t('Parcours terminé !|Course complete!')+'</p>':''}
- ${done.includes(n)?'<button class="primary" onclick="go('+ (done.length===9?(n+1)%9:n===8?course.findIndex((_,i)=>!done.includes(i)):n+1)+')">'+t(n===8?'Revoir le parcours|Review course':'Leçon suivante|Next lesson')+'</button>':''}</div></article>`)+`<footer>${t('Documentation officielle|Official documentation')} · <a href="https://www.keycloak.org/getting-started/getting-started-docker">Docker</a> · <a href="https://www.keycloak.org/docs/latest/server_admin/">${t('Administration|Server administration')}</a></footer>`
+ ${done.includes(n)?'<button class="primary" onclick="go('+ (done.length===9?(n+1)%9:n===8?course.findIndex((_,i)=>!done.includes(i)):n+1)+')">'+t(n===8?'Revoir le parcours|Review course':'Leçon suivante|Next lesson')+'</button>':''}</div></article>`)+`<footer>${t('Documentation officielle|Official documentation')} · <a href="https://www.keycloak.org/getting-started/getting-started-docker">Docker</a> · <a href="https://www.keycloak.org/docs/latest/server_admin/">${t('Administration|Server administration')}</a><div>@copyright Riadh MNASRI</div></footer>`
 }
 function sim(){
  const field=(title,key,value,options)=>'<h2>'+t(title)+'</h2>'+options.map((s,i)=>btn(t(s),key+'='+i+';checked=false;render()',i===value)).join('')

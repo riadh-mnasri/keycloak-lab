@@ -15,3 +15,7 @@ Servez le dossier dist comme racine statique. Aucun build ni serveur applicatif 
 ## English
 
 Open Keycloak-Lab.html locally and select EN. Follow nine lessons from single sign-on to service accounts. The quizzes and simulator run offline. Docker is needed only for hands-on console exercises. Keep the disposable container running throughout the course. Serve dist directly for web hosting.
+
+---
+
+@copyright Riadh MNASRI
